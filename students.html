@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Students Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>📊 Dashboard</h2>
+
+        <ul>
+
+            <li><a href="dashboard.html">Home</a></li>
+
+            <li><a href="students.html">Students</a></li>
+
+            <li><a href="analytics.html">Analytics</a></li>
+
+            <li><a href="reports.html">Reports</a></li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h1>🎓 Students Management</h1>
+
+            <button onclick="addStudent()">
+                ➕ Add Student
+            </button>
+
+        </div>
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="🔍 Search Student..."
+            onkeyup="searchStudent()">
+
+        <table id="studentTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+                    <th>Maths</th>
+                    <th>Science</th>
+                    <th>English</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>Swetha</td>
+                    <td>90</td>
+                    <td>85</td>
+                    <td>88</td>
+
+                    <td>
+
+                        <button onclick="editStudent(this)">
+                            ✏️ Edit
+                        </button>
+
+                        <button onclick="deleteStudent(this)">
+                            🗑️ Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Priya</td>
+                    <td>95</td>
+                    <td>92</td>
+                    <td>91</td>
+
+                    <td>
+
+                        <button onclick="editStudent(this)">
+                            ✏️ Edit
+                        </button>
+
+                        <button onclick="deleteStudent(this)">
+                            🗑️ Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Arun</td>
+                    <td>78</td>
+                    <td>80</td>
+                    <td>75</td>
+
+                    <td>
+
+                        <button onclick="editStudent(this)">
+                            ✏️ Edit
+                        </button>
+
+                        <button onclick="deleteStudent(this)">
+                            🗑️ Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <script>
+
+        function searchStudent() {
+
+            let input =
+                document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let rows =
+                document.querySelectorAll(
+                    "#studentTable tbody tr"
+                );
+
+            rows.forEach(row => {
+
+                let name =
+                    row.cells[0]
+                    .textContent
+                    .toLowerCase();
+
+                if (name.includes(input)) {
+
+                    row.style.display = "";
+
+                }
+
+                else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+        function addStudent() {
+
+            let name =
+                prompt("Enter Student Name");
+
+            let maths =
+                prompt("Maths Marks");
+
+            let science =
+                prompt("Science Marks");
+
+            let english =
+                prompt("English Marks");
+
+            if (!name) return;
+
+            let table =
+                document.querySelector(
+                    "#studentTable tbody"
+                );
+
+            let row =
+                table.insertRow();
+
+            row.innerHTML = `
+                <td>${name}</td>
+                <td>${maths}</td>
+                <td>${science}</td>
+                <td>${english}</td>
+
+                <td>
+
+                    <button onclick="editStudent(this)">
+                        ✏️ Edit
+                    </button>
+
+                    <button onclick="deleteStudent(this)">
+                        🗑️ Delete
+                    </button>
+
+                </td>
+            `;
+        }
+
+        function deleteStudent(button) {
+
+            if (confirm("Delete this student?")) {
+
+                button.parentElement
+                      .parentElement
+                      .remove();
+
+            }
+
+        }
+
+        function editStudent(button) {
+
+            let row =
+                button.parentElement.parentElement;
+
+            let name =
+                prompt(
+                    "Edit Name",
+                    row.cells[0].innerText
+                );
+
+            let maths =
+                prompt(
+                    "Edit Maths Marks",
+                    row.cells[1].innerText
+                );
+
+            let science =
+                prompt(
+                    "Edit Science Marks",
+                    row.cells[2].innerText
+                );
+
+            let english =
+                prompt(
+                    "Edit English Marks",
+                    row.cells[3].innerText
+                );
+
+            row.cells[0].innerText = name;
+            row.cells[1].innerText = maths;
+            row.cells[2].innerText = science;
+            row.cells[3].innerText = english;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

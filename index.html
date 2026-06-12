@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Performance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <h1>🎓 Student Performance Analytics Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2 id="totalStudents">0</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="card">
+            <h2 id="averageMarks">0</h2>
+            <p>Average Marks</p>
+        </div>
+
+        <div class="card">
+            <h2 id="topStudent">-</h2>
+            <p>Top Performer</p>
+        </div>
+
+    </div>
+
+    <div class="charts">
+
+    <div class="chart-container">
+        <canvas id="marksChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="subjectChart"></canvas>
+    </div>
+
+</div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

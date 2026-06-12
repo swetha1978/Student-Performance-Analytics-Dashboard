@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Student Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+    <h2>📊 Dashboard</h2>
+
+    <ul>
+
+        <li><a href="dashboard.html">Home</a></li>
+
+        <li><a href="students.html">Students</a></li>
+
+        <li><a href="analytics.html">Analytics</a></li>
+
+        <li><a href="reports.html">Reports</a></li>
+
+    </ul>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+    <div class="main-content">
+
+        <h1>
+            Student Performance Analytics Dashboard
+        </h1>
+
+       <div class="cards">
+
+<div class="card total">
+<h2 id="totalStudents"></h2>
+<p>Total Students</p>
+</div>
+
+<div class="card average">
+<h2 id="averageMarks"></h2>
+<p>Average Marks</p>
+</div>
+
+<div class="card topper">
+<h2 id="topStudent"></h2>
+<p>Top Performer</p>
+</div>
+
+<div class="card pass">
+<h2>95%</h2>
+<p>Pass Percentage</p>
+</div>
+
+</div>
+       
+
+        <div class="charts">
+
+            <div class="chart-container">
+                <canvas id="marksChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="subjectChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+
+        function logout() {
+
+            window.location.href =
+                "login.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
